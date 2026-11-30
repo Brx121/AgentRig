@@ -88,6 +88,15 @@ def _record_detail_navigation(policy: Policy) -> str:
     )
 
 
+def _browser_verification(policy: Policy) -> str:
+    return (
+        "- Verify affected pages in a browser when changing layout, routing, or interaction. In environments "
+        "without a desktop, prefer the project's existing headless browser tooling. Inspect the rendered "
+        "layout and exercise changed interactions to verify their outcomes. If a browser cannot run, report "
+        "which pages or interactions were not verified."
+    )
+
+
 RULES = {
     "object-storage": Rule(
         _object_storage,
@@ -164,6 +173,18 @@ RULES = {
         ),
         requires_architecture_section=False,
     ),
+    "browser-verification": Rule(
+        _browser_verification,
+        "Page verification. For layout, routing, or interaction changes, identify the pages and flows to verify.",
+        "Page Verification",
+        "Record how to run the project's browser checks, including headless mode if available.",
+        (
+            "Verify affected layouts, routes, and interactions in a browser.",
+            "Prefer the project's existing headless browser tooling in environments without a desktop.",
+            "If browser verification is unavailable, report the pages or interactions that remain unverified.",
+        ),
+        requires_architecture_section=False,
+    ),
 }
 
 DEFAULT_PROFILE = "backend"
@@ -173,6 +194,7 @@ FRONTEND_RULES = (
     "breadcrumb-navigation",
     "table-row-actions",
     "record-detail-navigation",
+    "browser-verification",
 )
 BACKEND_SCOPE = "For backend changes involving data storage, long request work, or async jobs"
 BACKEND_NOTE = "Skip Harness for UI-only changes. For full-stack changes, apply the prompt to the backend portion."
