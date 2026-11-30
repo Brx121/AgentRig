@@ -79,6 +79,15 @@ def _table_row_actions(policy: Policy) -> str:
     )
 
 
+def _record_detail_navigation(policy: Policy) -> str:
+    return (
+        "- When a user selects View details in a data list, navigate to a dedicated detail page with its "
+        "own route by default. Restore the list's filters, sorting, pagination, and scroll position on return. "
+        "Reserve drawers, dialogs, and inline expansion for quick previews. Label the entry point as "
+        "Preview and provide a way to open the full detail page."
+    )
+
+
 RULES = {
     "object-storage": Rule(
         _object_storage,
@@ -144,11 +153,27 @@ RULES = {
         ),
         requires_architecture_section=False,
     ),
+    "record-detail-navigation": Rule(
+        _record_detail_navigation,
+        "Record details. Identify the detail route, how list state is restored on return, and any quick preview entry point.",
+        "Record Detail Navigation",
+        "Record how detail routes identify a record, how list state is restored, and which views offer quick previews.",
+        (
+            "Confirm View details opens a dedicated detail route and returning restores the list state.",
+            "Confirm drawers, dialogs, and inline expansion are labeled as previews and offer the full detail page.",
+        ),
+        requires_architecture_section=False,
+    ),
 }
 
 DEFAULT_PROFILE = "backend"
 BACKEND_RULES = ("object-storage", "background-work")
-FRONTEND_RULES = ("no-small-print-explanations", "breadcrumb-navigation", "table-row-actions")
+FRONTEND_RULES = (
+    "no-small-print-explanations",
+    "breadcrumb-navigation",
+    "table-row-actions",
+    "record-detail-navigation",
+)
 BACKEND_SCOPE = "For backend changes involving data storage, long request work, or async jobs"
 BACKEND_NOTE = "Skip Harness for UI-only changes. For full-stack changes, apply the prompt to the backend portion."
 FRONTEND_SCOPE = "For frontend changes involving page copy, layout, or component interaction"

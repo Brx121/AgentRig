@@ -29,6 +29,7 @@ After using Harness for a change, run `harness check --json` and review the find
 # Fingerprints of previously shipped built-in templates. Only stock content is replaced.
 LEGACY_TEMPLATES = {
     "ARCHITECTURE.md": {
+        "b63ec2ff13d4891727d889f1e12fe9b6ca5633ad0135f18b7cc23b73bb599a19",
         "ee798b3dd07151541a3c08374936ff5fec0d6ba017a81713cc760489f8f45df6",
         "973b014f143e8baf89d0cbbd14c4a199371274c97c929229d67ae94f609f3b90",
         "596c7d83498f7580ead889501a704945073f3355a45859071df6b32793850028",
@@ -43,6 +44,7 @@ LEGACY_TEMPLATES = {
         "cc1c6ecac7259a0b773b2e31581e546887c9550e69098a4ddb6f5dbf643e4133",
     },
     "REVIEW_CHECKLIST.md": {
+        "ff7ea015082ded60416b10162812c30540ef9d6715e8e96e544ad348633116e3",
         "20a5b88f17fc61ee545bbc1634a02168c321e2f299c06914cb4de167b4745708",
         "18a32e5bff89b636bf256a462c1d14a16dfe7b65bb5afcf15247db972605eabc",
         "584310cfa59207ffd2d58a7b0075d3291a1d08a23433615e92d058811cf9ab55",

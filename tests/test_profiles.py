@@ -31,7 +31,7 @@ def test_frontend_project_applies_readability_rule_without_source_scan(tmp_path,
     assert json.loads(capsys.readouterr().out) == {"blocking": [], "advisories": [], "files_scanned": 0}
 
 
-def test_frontend_project_applies_breadcrumb_navigation_rule(tmp_path, monkeypatch, capsys):
+def test_frontend_prompt_covers_record_detail_navigation_and_breadcrumbs(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert main(["setup", "--profile", "frontend"]) == 0
     capsys.readouterr()
@@ -45,6 +45,9 @@ def test_frontend_project_applies_breadcrumb_navigation_rule(tmp_path, monkeypat
     assert "current page node must not be clickable" in output
     assert "home page or root module" in output
     assert "actual route structure" in output
+    assert "dedicated detail page with its own route" in output
+    assert "filters, sorting, pagination, and scroll position on return" in output
+    assert "Preview and provide a way to open the full detail page" in output
 
 
 def test_frontend_override_skips_full_stack_context(tmp_path, monkeypatch, capsys):
@@ -69,6 +72,7 @@ def test_frontend_override_skips_full_stack_context(tmp_path, monkeypatch, capsy
     assert "Internal backend context" in complete
     assert "object storage" in complete
     assert "Table Row Actions" not in complete
+    assert "Record Detail Navigation" not in complete
 
 
 def test_backend_applies_language_checks_only_to_matching_files(tmp_path, monkeypatch, capsys):
