@@ -17,6 +17,7 @@ class Rule:
     checklist: tuple[str, ...]
     config_key: str | None = None
     defaults: tuple[tuple[str, object], ...] = ()
+    requires_architecture_section: bool = True
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,14 @@ def _breadcrumb_navigation(policy: Policy) -> str:
         "path from the home page or root module to the current page. Every ancestor node must link to its "
         "destination, the current page node must not be clickable, and navigation levels must match the actual "
         "route structure."
+    )
+
+
+def _table_row_actions(policy: Policy) -> str:
+    return (
+        "- Use icon-only buttons for actions inside table rows, such as View, Delete, and Cancel. "
+        "Give each icon button an accessible name. Use the project's danger icon-button variant for "
+        "Delete; do not use a solid red standard button."
     )
 
 
@@ -124,11 +133,22 @@ RULES = {
             "Confirm navigation levels match the actual route structure.",
         ),
     ),
+    "table-row-actions": Rule(
+        _table_row_actions,
+        "Table row actions. Identify which actions belong in each row and assign an icon and accessible name to each.",
+        "Table Row Actions",
+        "Record which icon-button component and danger variant the project uses for table row actions.",
+        (
+            "Confirm View, Delete, Cancel, and similar row actions use icon-only buttons with accessible names.",
+            "Confirm Delete uses a danger icon button and no solid red standard button.",
+        ),
+        requires_architecture_section=False,
+    ),
 }
 
 DEFAULT_PROFILE = "backend"
 BACKEND_RULES = ("object-storage", "background-work")
-FRONTEND_RULES = ("no-small-print-explanations", "breadcrumb-navigation")
+FRONTEND_RULES = ("no-small-print-explanations", "breadcrumb-navigation", "table-row-actions")
 BACKEND_SCOPE = "For backend changes involving data storage, long request work, or async jobs"
 BACKEND_NOTE = "Skip Harness for UI-only changes. For full-stack changes, apply the prompt to the backend portion."
 FRONTEND_SCOPE = "For frontend changes involving page copy, layout, or component interaction"

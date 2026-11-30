@@ -84,7 +84,10 @@ def validate_harness(root: Path) -> tuple[str | None, list[Issue]]:
     ]
     issues.extend(_validate_json_file(harness_dir / "manifest.json"))
     if profile.rules:
-        sections = ("Overview", *(RULES[rule].architecture_section for rule in profile.rules))
+        sections = (
+            "Overview",
+            *(RULES[name].architecture_section for name in profile.rules if RULES[name].requires_architecture_section),
+        )
         issues.extend(_validate_template(harness_dir / "PROMPT_TEMPLATE.md"))
         issues.extend(_validate_architecture(harness_dir / "ARCHITECTURE.md", sections))
         issues.extend(_validate_document_placeholders(harness_dir))

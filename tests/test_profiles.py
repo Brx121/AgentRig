@@ -59,12 +59,16 @@ def test_frontend_override_skips_full_stack_context(tmp_path, monkeypatch, capsy
     assert "Internal backend context" not in light
     assert "object storage" not in light
     assert "Breadcrumb Navigation" in light
+    assert "Use icon-only buttons for actions inside table rows" in light
+    assert "danger icon-button variant" in light
+    assert "do not use a solid red standard button" in light
     assert "Asynchronous Work" not in light
 
     assert main(["prompt", "Export reports"]) == 0
     complete = capsys.readouterr().out
     assert "Internal backend context" in complete
     assert "object storage" in complete
+    assert "Table Row Actions" not in complete
 
 
 def test_backend_applies_language_checks_only_to_matching_files(tmp_path, monkeypatch, capsys):
